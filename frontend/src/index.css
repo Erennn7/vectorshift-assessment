@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg:           #ffffff;
+  --node-bg:      #ffffff;
+  --border:       #e2e8f0;
+  --accent:       #6366f1;
+  --text:         #1a202c;
+  --text-muted:   #718096;
+  --surface:      #f7f8fa;
+  --surface-hover:#eef0f5;
+  --input-bg:     #f7f8fa;
+  --success:      #22c55e;
+  --error:        #ef4444;
+  --info:         #60a5fa;
+  --radius:       8px;
+  --radius-sm:    4px;
+  --font:         'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f0f2f5; }
+::-webkit-scrollbar-thumb { background: #c4cdd6; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a0aec0; }
+
+/* ── ReactFlow canvas background ── */
+/* Only set on the pane — DO NOT touch .react-flow__background (it hosts the dot SVG) */
+.react-flow__pane {
+  cursor: default !important;
+}
+.react-flow {
+  background: #ffffff !important;
+}
+
+/* Ensure the nodes HTML layer always renders above the SVG edges layer.
+   This is what keeps pill badges (which sit outside node bounds) above edge lines. */
+.react-flow__nodes {
+  z-index: 2 !important;
+}
+.react-flow__edges {
+  z-index: 1 !important;
+}
+
+/* ── Edges ── */
+.react-flow__edge-path {
+  stroke: #6366f1 !important;
+  stroke-width: 1.5 !important;
+}
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #4f46e5 !important;
+  stroke-width: 2 !important;
+}
+.react-flow__connection-path {
+  stroke: #6366f1 !important;
+  stroke-width: 2 !important;
+}
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 5;
+  animation: dashdraw 0.5s linear infinite;
+}
+@keyframes dashdraw {
+  from { stroke-dashoffset: 10; }
+}
+
+/* ── Controls ── */
+.react-flow__controls {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08) !important;
+}
+.react-flow__controls-button {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  fill: #718096 !important;
+}
+.react-flow__controls-button:hover {
+  background: #f7f8fa !important;
+  fill: #6366f1 !important;
+}
+
+/* ── MiniMap ── */
+.react-flow__minimap {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08) !important;
+}
+.react-flow__minimap-mask {
+  fill: rgba(99,102,241,0.06) !important;
+}
+
+/* ── Handles ── */
+/* Size + shape only — background is set inline per node type in BaseNode */
+.react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 50% !important;
+  transition: transform 0.15s ease !important;
+}
+.react-flow__handle:hover {
+  transform: scale(1.3) !important;
+}
+.react-flow__handle-left  { left:  -6px !important; }
+.react-flow__handle-right { right: -6px !important; }
+
+/* ── Node selection ── */
+.react-flow__node.selected > div {
+  box-shadow: 0 0 0 2px #6366f1, 0 4px 16px rgba(99,102,241,0.15) !important;
+}
